@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
+from src.gui.theme import apply_application_theme
 
 
 class InsightsMenu(QMainWindow):
@@ -17,6 +18,7 @@ class InsightsMenu(QMainWindow):
         # Keep references to opened windows
         self.opened_windows = []
         
+        apply_application_theme()
         self.setup_ui()
     
     def setup_ui(self):

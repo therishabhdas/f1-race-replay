@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from src.f1_data import get_race_weekends_by_year, get_race_weekends_by_place, get_all_unique_race_names, load_session
 from src.gui.settings_dialog import SettingsDialog
 from src.gui.f1tv_login_dialog import F1TVLoginDialog, prompt_sign_in
+from src.gui.theme import apply_application_theme
 from src.lib.season import get_season
 
 # Worker thread to fetch schedule without blocking UI
@@ -48,6 +49,7 @@ class RaceSelectionWindow(QMainWindow):
         self.selected_year=self.current_year 
 
         self.setWindowTitle("F1 Race Replay - Session Selection")
+        apply_application_theme()
         self._setup_ui()
         self.resize(1000, 700)
         self.setMinimumSize(800, 600)

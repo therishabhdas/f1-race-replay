@@ -1,6 +1,7 @@
 from PySide6.QtWidgets import QMainWindow, QStatusBar, QLabel
 from PySide6.QtCore import Qt
 from src.services.stream import TelemetryStreamClient
+from src.gui.theme import apply_application_theme
 
 
 class PitWallWindow(QMainWindow):
@@ -20,6 +21,7 @@ class PitWallWindow(QMainWindow):
         self.client.error_occurred.connect(self._handle_error)
         
         # Setup status bar
+        apply_application_theme()
         self._setup_status_bar()
         
         # Call subclass UI setup
