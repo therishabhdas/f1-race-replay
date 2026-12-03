@@ -1,4 +1,4 @@
-from PySide6.QtGui import QFont, QFontDatabase, QPalette
+from PySide6.QtGui import QColor, QFontDatabase, QPalette
 from PySide6.QtWidgets import QApplication
 
 
@@ -74,20 +74,20 @@ def apply_application_theme(app=None):
         raise TypeError("app must be a QApplication instance.")
 
     palette = QPalette()
-    palette.setColor(QPalette.Window, COLOR_BACKGROUND)
-    palette.setColor(QPalette.WindowText, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.Base, COLOR_SURFACE)
-    palette.setColor(QPalette.AlternateBase, COLOR_SURFACE_RAISED)
-    palette.setColor(QPalette.ToolTipBase, COLOR_SURFACE_RAISED)
-    palette.setColor(QPalette.ToolTipText, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.Text, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.Button, COLOR_SURFACE_RAISED)
-    palette.setColor(QPalette.ButtonText, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.BrightText, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.Highlight, COLOR_ACCENT_RED)
-    palette.setColor(QPalette.HighlightedText, COLOR_PRIMARY_TEXT)
-    palette.setColor(QPalette.Link, COLOR_ACCENT_RED)
-    palette.setColor(QPalette.PlaceholderText, COLOR_SECONDARY_TEXT)
+    palette.setColor(QPalette.Window, QColor(COLOR_BACKGROUND))
+    palette.setColor(QPalette.WindowText, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.Base, QColor(COLOR_SURFACE))
+    palette.setColor(QPalette.AlternateBase, QColor(COLOR_SURFACE_RAISED))
+    palette.setColor(QPalette.ToolTipBase, QColor(COLOR_SURFACE_RAISED))
+    palette.setColor(QPalette.ToolTipText, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.Text, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.Button, QColor(COLOR_SURFACE_RAISED))
+    palette.setColor(QPalette.ButtonText, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.BrightText, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.Highlight, QColor(COLOR_ACCENT_RED))
+    palette.setColor(QPalette.HighlightedText, QColor(COLOR_PRIMARY_TEXT))
+    palette.setColor(QPalette.Link, QColor(COLOR_ACCENT_RED))
+    palette.setColor(QPalette.PlaceholderText, QColor(COLOR_SECONDARY_TEXT))
     app.setPalette(palette)
 
     primary_families = _available_font_families(PRIMARY_FONT_FAMILIES)
