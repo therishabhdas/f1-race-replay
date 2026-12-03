@@ -5,12 +5,14 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QFont
+from src.gui.theme import apply_application_theme
 
 
 class InsightsMenu(QMainWindow):
     
     def __init__(self):
         super().__init__()
+        apply_application_theme()
         self.setWindowTitle("F1 Insights")
         self.setGeometry(50, 50, 300, 600)
         

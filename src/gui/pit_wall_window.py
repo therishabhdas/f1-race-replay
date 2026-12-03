@@ -1,11 +1,13 @@
 from PySide6.QtWidgets import QMainWindow, QStatusBar, QLabel
 from PySide6.QtCore import Qt
+from src.gui.theme import apply_application_theme
 from src.services.stream import TelemetryStreamClient
 
 
 class PitWallWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        apply_application_theme()
         
         # Default window properties
         self.setGeometry(100, 100, 1000, 700)

@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from src.f1_data import get_race_weekends_by_year, get_race_weekends_by_place, get_all_unique_race_names, load_session
 from src.gui.settings_dialog import SettingsDialog
 from src.gui.f1tv_login_dialog import F1TVLoginDialog, prompt_sign_in
+from src.gui.theme import apply_application_theme
 from src.lib.season import get_season
 
 # Worker thread to fetch schedule without blocking UI
@@ -41,6 +42,7 @@ class FetchScheduleWorker(QThread):
 class RaceSelectionWindow(QMainWindow):
     def __init__(self):
         super().__init__()
+        apply_application_theme()
         self.worker = None
         self.loading_session = False
         self.selected_session_title = None
