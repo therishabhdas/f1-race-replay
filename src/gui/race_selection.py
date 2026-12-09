@@ -47,7 +47,7 @@ class RaceSelectionWindow(QMainWindow):
         self.loading_session = False
         self.selected_session_title = None
         self.current_year = get_season()
-        self.selected_year=self.current_year 
+        self.selected_year = self.current_year
 
         self.setWindowTitle("F1 Race Replay - Session Selection")
         self._setup_ui()
@@ -62,117 +62,175 @@ class RaceSelectionWindow(QMainWindow):
 
         main_layout = QVBoxLayout()
         central_widget.setLayout(main_layout)
+        main_layout.setSpacing(0)
+        main_layout.setContentsMargins(0, 0, 0, 0)
 
-        # Header (title)
-        header_layout = QHBoxLayout()
-        header_label = QLabel("F1 Race Replay 🏎️")
-        font = header_label.font()
-        settings_btn = QPushButton("⚙ Settings")
-        settings_btn.setCursor(Qt.PointingHandCursor)
-        settings_btn.setFixedHeight(32)
-        settings_btn.clicked.connect(self.open_settings)
-        login_btn = QPushButton("🔑 F1TV Sign-in")
-        login_btn.setCursor(Qt.PointingHandCursor)
-        login_btn.setFixedHeight(32)
-        login_btn.clicked.connect(self.open_f1tv_login)
-        font.setPointSize(18)
-        font.setBold(True)
-        header_label.setFont(font)
-        header_label.setAlignment(Qt.AlignLeft | Qt.AlignVCenter)
-        
-        header_layout.addWidget(header_label)
-        header_layout.addStretch()
-        header_layout.addWidget(login_btn)
-        header_layout.addWidget(settings_btn)
-        main_layout.addLayout(header_layout)
+        # Header
+        header = self._create_header()
+        main_layout.addWidget(header)
 
-        # Year selection
-        year_layout = QHBoxLayout()
-        year_label = QLabel("Select Year:")
-        self.year_combo = QComboBox()
-        self.year_combo.addItem("All Years")
-
-        for year in range(2018, self.current_year + 1):
-            self.year_combo.addItem(str(year))
-
-        self.year_combo.setCurrentText(str(self.current_year))
-        self.year_combo.currentTextChanged.connect(self.load_by_year)
-
-        year_layout.addWidget(year_label)
-        year_layout.addWidget(self.year_combo)
-        main_layout.addLayout(year_layout)
-
-        #Race Selection
-        place_layout=QHBoxLayout()
-        place_label=QLabel("Select Race:")
-        self.place_combo=QComboBox()
-        self.place_combo.addItem("All Races")
-        self.place_combo.addItems(get_all_unique_race_names())
-        self.place_combo.currentTextChanged.connect(self.load_by_place)
-
-
-        place_layout.addWidget(place_label)
-        place_layout.addWidget(self.place_combo)
-        main_layout.addLayout(place_layout)
+        # Selection bar
+        selection_bar = self._create_selection_bar()
+        main_layout.addWidget(selection_bar)
 
         # Main content: left = schedule, right = session list
-        content_layout = QHBoxLayout()
+        content_widget = QWidget()
+        content_layout = QHBoxLayout(content_widget)
+        content_layout.setContentsMargins(16, 16, 16, 16)
+        content_layout.setSpacing(16)
 
         # Schedule tree (left)
         self.schedule_tree = QTreeWidget()
-        self.schedule_tree.setHeaderLabels(["Round", "Event", "Country", "Start Date"])
+        self.schedule_tree.setHeaderLabels(["Round", "Grand Prix", "Circuit", "Date"])
         self.schedule_tree.setRootIsDecorated(False)
+        self.schedule_tree.setAlternatingRowColors(True)
+        self.schedule_tree.setUniformRowHeights(True)
+        self.schedule_tree.setSelectionMode(QTreeWidget.SingleSelection)
+        self.schedule_tree.setSelectionBehavior(QTreeWidget.SelectRows)
+        self.schedule_tree.setFocusPolicy(Qt.StrongFocus)
+        self.schedule_tree.setColumnWidth(0, 60)
+        self.schedule_tree.setColumnWidth(1, 280)
+        self.schedule_tree.setColumnWidth(2, 220)
+        self.schedule_tree.setColumnWidth(3, 140)
         content_layout.addWidget(self.schedule_tree, 3)
-        self.schedule_tree.setColumnWidth(2, 180)
 
         # Session panel (right)
         self.session_panel = QWidget()
-        self.session_panel_layout = QVBoxLayout()
-        self.session_panel.setLayout(self.session_panel_layout)
+        self.session_panel.setFixedWidth(280)
+        self.session_panel_layout = QVBoxLayout(self.session_panel)
+        self.session_panel_layout.setContentsMargins(0, 0, 0, 0)
+        self.session_panel_layout.setSpacing(12)
         self.session_panel_layout.setAlignment(Qt.AlignTop)
-        header_lbl = QLabel("Sessions")
-        hdr_font = header_lbl.font()
-        hdr_font.setPointSize(14)
-        hdr_font.setBold(True)
-        header_lbl.setFont(hdr_font)
+
+        header_lbl = QLabel("SESSIONS")
+        header_lbl.setProperty("class", "section-header")
         self.session_panel_layout.addWidget(header_lbl)
 
-        # placeholder spacer
         self.session_list_container = QWidget()
-        self.session_list_layout = QVBoxLayout()
-        self.session_list_container.setLayout(self.session_list_layout)
+        self.session_list_layout = QVBoxLayout(self.session_list_container)
+        self.session_list_layout.setContentsMargins(0, 0, 0, 0)
+        self.session_list_layout.setSpacing(8)
+        self.session_list_layout.setAlignment(Qt.AlignTop)
         self.session_panel_layout.addWidget(self.session_list_container)
 
-        content_layout.addWidget(self.session_panel, 1)
+        self.session_panel_layout.addStretch()
 
-        main_layout.addLayout(content_layout)
+        content_layout.addWidget(self.session_panel, 0)
+
+        main_layout.addWidget(content_widget, 1)
 
         # connect click handler
         self.schedule_tree.itemClicked.connect(self.on_race_clicked)
 
         # Load initial schedule
-        # hide sessions panel until a weekend is selected
         self.session_panel.hide()
         self.load_schedule(year=self.current_year)
-        
+
+    def _create_header(self):
+        header = QWidget()
+        header.setObjectName("header")
+        header.setFixedHeight(72)
+
+        layout = QHBoxLayout(header)
+        layout.setContentsMargins(24, 0, 24, 0)
+        layout.setSpacing(16)
+
+        # Title
+        title = QLabel("F1 Race Replay")
+        title.setObjectName("window-title")
+        layout.addWidget(title)
+
+        layout.addStretch()
+
+        # Secondary actions
+        self.login_btn = QPushButton("F1TV Sign In")
+        self.login_btn.setObjectName("secondary-button")
+        self.login_btn.setCursor(Qt.PointingHandCursor)
+        self.login_btn.setFixedHeight(36)
+        self.login_btn.clicked.connect(self.open_f1tv_login)
+        layout.addWidget(self.login_btn)
+
+        self.settings_btn = QPushButton("Settings")
+        self.settings_btn.setObjectName("secondary-button")
+        self.settings_btn.setCursor(Qt.PointingHandCursor)
+        self.settings_btn.setFixedHeight(36)
+        self.settings_btn.clicked.connect(self.open_settings)
+        layout.addWidget(self.settings_btn)
+
+        return header
+
+    def _create_selection_bar(self):
+        bar = QWidget()
+        bar.setObjectName("selection-bar")
+        bar.setFixedHeight(56)
+
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(24, 0, 24, 0)
+        layout.setSpacing(24)
+
+        # Year selector
+        year_group = QWidget()
+        year_layout = QHBoxLayout(year_group)
+        year_layout.setContentsMargins(0, 0, 0, 0)
+        year_layout.setSpacing(10)
+
+        year_label = QLabel("Season")
+        year_label.setObjectName("selector-label")
+        year_layout.addWidget(year_label)
+
+        self.year_combo = QComboBox()
+        self.year_combo.setObjectName("season-combo")
+        self.year_combo.addItem("All Seasons")
+        for year in range(2018, self.current_year + 1):
+            self.year_combo.addItem(str(year))
+        self.year_combo.setCurrentText(str(self.current_year))
+        self.year_combo.currentTextChanged.connect(self.load_by_year)
+        self.year_combo.setMinimumWidth(140)
+        year_layout.addWidget(self.year_combo)
+
+        layout.addWidget(year_group)
+
+        # Race selector
+        race_group = QWidget()
+        race_layout = QHBoxLayout(race_group)
+        race_layout.setContentsMargins(0, 0, 0, 0)
+        race_layout.setSpacing(10)
+
+        race_label = QLabel("Grand Prix")
+        race_label.setObjectName("selector-label")
+        race_layout.addWidget(race_label)
+
+        self.place_combo = QComboBox()
+        self.place_combo.setObjectName("race-combo")
+        self.place_combo.addItem("All Races")
+        self.place_combo.addItems(get_all_unique_race_names())
+        self.place_combo.currentTextChanged.connect(self.load_by_place)
+        self.place_combo.setMinimumWidth(280)
+        race_layout.addWidget(self.place_combo)
+
+        layout.addWidget(race_group)
+
+        layout.addStretch()
+
+        return bar
+
     def load_schedule(self, year=None, events=None):
         if self.loading_session:
             return
-        
+
         self.schedule_tree.clear()
-        # hide sessions panel while loading / when nothing selected
         try:
             self.session_panel.hide()
         except Exception:
             pass
-        
-        #Race filter
+
+        # Race filter
         if events is not None:
             self.populate_schedule(events)
             self.loading_session = False
             return
-        
-        #Year filter
+
+        # Year filter
         if year is not None:
             self.loading_session = True
             self.worker = FetchScheduleWorker(int(year))
@@ -180,50 +238,49 @@ class RaceSelectionWindow(QMainWindow):
             self.worker.error.connect(self.show_error)
             self.worker.start()
             return
-        
-        self.loading_session=False
+
+        self.loading_session = False
 
     def load_by_year(self, year_text):
         if self.loading_session:
             return
-        
-        #Reset by_race filter
-        if year_text!="All Years":
+
+        # Reset race filter
+        if year_text != "All Seasons":
             self.place_combo.blockSignals(True)
             self.place_combo.setCurrentText("All Races")
             self.place_combo.blockSignals(False)
 
-        if year_text=="All Years":
-            self.selected_year=None
+        if year_text == "All Seasons":
+            self.selected_year = None
             self.schedule_tree.clear()
             return
-        
+
         if not year_text.isdigit():
             return
-        
-        self.selected_year=int(year_text)
+
+        self.selected_year = int(year_text)
         self.load_schedule(year=self.selected_year)
 
-    def load_by_place(self,race_name):
-        if race_name=="All Races":
+    def load_by_place(self, race_name):
+        if race_name == "All Races":
             if self.selected_year is not None:
                 self.load_schedule(year=self.selected_year)
             return
-        
-        #Reset year filter
+
+        # Reset year filter
         self.year_combo.blockSignals(True)
-        self.year_combo.setCurrentText("All Years")
+        self.year_combo.setCurrentText("All Seasons")
         self.year_combo.blockSignals(False)
-        self.selected_year=None
+        self.selected_year = None
 
         self.schedule_tree.clear()
-        
-        events=get_race_weekends_by_place(race_name)
+
+        events = get_race_weekends_by_place(race_name)
         self.load_schedule(events=events)
 
     def populate_schedule(self, events):
         for event in events:
-            # Ensure all columns are strings (QTreeWidgetItem expects text)
             round_str = str(event.get("round_number", ""))
             name = str(event.get("event_name", ""))
             country = str(event.get("country", ""))
@@ -233,7 +290,6 @@ class RaceSelectionWindow(QMainWindow):
             event_item.setData(0, Qt.UserRole, event)
             self.schedule_tree.addTopLevelItem(event_item)
 
-        # Make sure the round column is wide enough to be visible
         try:
             self.schedule_tree.resizeColumnToContents(0)
             self.schedule_tree.resizeColumnToContents(1)
@@ -244,12 +300,11 @@ class RaceSelectionWindow(QMainWindow):
 
     def on_race_clicked(self, item, column):
         ev = item.data(0, Qt.UserRole)
-        # ensure the sessions panel is visible when a race is selected
         try:
             self.session_panel.show()
         except Exception:
             pass
-        # determine sessions to show
+
         ev_type = (ev.get("type") or "").lower()
         sessions = ["Qualifying", "Race"]
 
@@ -275,7 +330,6 @@ class RaceSelectionWindow(QMainWindow):
             else:
                 sessions.extend(["FP1", "FP2", "FP3"])
 
-        # Deduplicate just in case
         sessions = list(dict.fromkeys(sessions))
 
         def get_session_date(s_name):
@@ -308,7 +362,6 @@ class RaceSelectionWindow(QMainWindow):
             if w:
                 w.setParent(None)
 
-        # determine which sessions have already occurred (data available)
         now = datetime.now(timezone.utc)
         session_dates = ev.get("session_dates", {})
 
@@ -323,17 +376,19 @@ class RaceSelectionWindow(QMainWindow):
                 except Exception:
                     available_sessions.append(s)
             else:
-                # no date info means historical data — assume available
                 available_sessions.append(s)
 
         if not available_sessions:
-            label = QLabel("Sessions not available")
+            label = QLabel("No sessions available")
+            label.setObjectName("empty-state")
             label.setAlignment(Qt.AlignCenter)
             self.session_list_layout.addWidget(label)
         else:
             for s in sessions:
                 if s in available_sessions:
                     btn = QPushButton(s)
+                    btn.setObjectName("session-button")
+                    btn.setCursor(Qt.PointingHandCursor)
                     btn.clicked.connect(
                         lambda _, sname=s, e=ev: self._on_session_button_clicked(e, sname)
                     )
@@ -426,7 +481,6 @@ class RaceSelectionWindow(QMainWindow):
                     self.error.emit(str(e))
 
         def _on_loaded(session_obj):
-            # create a unique ready-file path and pass it to the child
             ready_path = os.path.join(tempfile.gettempdir(), f"f1_ready_{uuid.uuid4().hex}")
             cmd_with_ready = list(cmd) + ["--ready-file", ready_path]
 
@@ -440,7 +494,6 @@ class RaceSelectionWindow(QMainWindow):
                 QMessageBox.critical(self, "Playback error", f"Failed to start playback:\n{exc}")
                 return
 
-            # Poll for ready file or child exit
             timer = QTimer(self)
 
             def _check_ready():
@@ -456,7 +509,6 @@ class RaceSelectionWindow(QMainWindow):
                         except Exception:
                             pass
                         return
-                    # if process exited early, show error
                     if proc.poll() is not None:
                         try:
                             dlg.close()
@@ -465,12 +517,10 @@ class RaceSelectionWindow(QMainWindow):
                         timer.stop()
                         QMessageBox.critical(self, "Playback error", "Playback process exited before signaling readiness")
                 except Exception:
-                    # ignore transient file-system errors
                     pass
 
             timer.timeout.connect(_check_ready)
             timer.start(200)
-            # keep references
             self._play_proc = proc
             self._ready_timer = timer
 
@@ -484,9 +534,9 @@ class RaceSelectionWindow(QMainWindow):
         worker = FetchSessionWorker(year, round_no, session_code)
         worker.result.connect(_on_loaded)
         worker.error.connect(_on_error)
-        # Keep a reference so it doesn't get GC'd
         self._session_worker = worker
         worker.start()
+
     def show_error(self, message):
         QMessageBox.critical(self, "Error", f"Failed to load schedule: {message}")
         self.loading_session = False

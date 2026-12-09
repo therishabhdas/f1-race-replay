@@ -152,4 +152,126 @@ def apply_application_theme(app=None):
             color: {COLOR_PRIMARY_TEXT};
             border: 1px solid {COLOR_BORDER};
         }}
+
+        /* Race Selection Screen Specific Styles */
+        QWidget#header {{
+            background-color: {COLOR_SURFACE};
+            border-bottom: 1px solid {COLOR_BORDER};
+        }}
+        QLabel#window-title {{
+            font-size: 22px;
+            font-weight: 600;
+            color: {COLOR_PRIMARY_TEXT};
+        }}
+        QWidget#selection-bar {{
+            background-color: {COLOR_SURFACE};
+            border-bottom: 1px solid {COLOR_BORDER};
+        }}
+        QLabel.selector-label {{
+            color: {COLOR_SECONDARY_TEXT};
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }}
+        QComboBox#season-combo, QComboBox#race-combo {{
+            background-color: {COLOR_SURFACE_RAISED};
+            color: {COLOR_PRIMARY_TEXT};
+            border: 1px solid {COLOR_BORDER};
+            border-radius: 3px;
+            padding: 6px 12px;
+            min-height: 24px;
+        }}
+        QComboBox#season-combo:hover, QComboBox#race-combo:hover {{
+            border-color: {COLOR_ACCENT_RED};
+        }}
+        QComboBox#season-combo:focus, QComboBox#race-combo:focus {{
+            border: 1px solid {COLOR_ACCENT_RED};
+        }}
+        QComboBox#season-combo::drop-down, QComboBox#race-combo::drop-down {{
+            border: none;
+            width: 24px;
+        }}
+        QComboBox#season-combo::down-arrow, QComboBox#race-combo::down-arrow {{
+            image: none;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid {COLOR_PRIMARY_TEXT};
+            margin-right: 8px;
+        }}
+        QPushButton#secondary-button {{
+            background-color: transparent;
+            color: {COLOR_SECONDARY_TEXT};
+            border: 1px solid {COLOR_BORDER};
+            border-radius: 3px;
+            padding: 6px 16px;
+            font-size: 13px;
+        }}
+        QPushButton#secondary-button:hover {{
+            background-color: {COLOR_SURFACE_RAISED};
+            color: {COLOR_PRIMARY_TEXT};
+            border-color: {COLOR_BORDER};
+        }}
+        QPushButton#secondary-button:focus {{
+            border: 1px solid {COLOR_ACCENT_RED};
+        }}
+        QLabel.section-header {{
+            color: {COLOR_SECONDARY_TEXT};
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid {COLOR_BORDER};
+        }}
+        QPushButton.session-button {{
+            background-color: {COLOR_SURFACE_RAISED};
+            color: {COLOR_PRIMARY_TEXT};
+            border: 1px solid {COLOR_BORDER};
+            border-radius: 3px;
+            padding: 10px 16px;
+            text-align: left;
+            font-size: 13px;
+        }}
+        QPushButton.session-button:hover {{
+            background-color: {COLOR_SURFACE};
+            border-color: {COLOR_ACCENT_RED};
+        }}
+        QPushButton.session-button:focus {{
+            border: 1px solid {COLOR_ACCENT_RED};
+        }}
+        QLabel.empty-state {{
+            color: {COLOR_SECONDARY_TEXT};
+            font-size: 13px;
+            padding: 24px;
+        }}
+        QTreeWidget {{
+            background-color: {COLOR_SURFACE};
+            alternate-background-color: {COLOR_SURFACE_RAISED};
+            color: {COLOR_PRIMARY_TEXT};
+            border: 1px solid {COLOR_BORDER};
+            outline: none;
+        }}
+        QTreeWidget::item {{
+            padding: 8px 12px;
+            border: none;
+        }}
+        QTreeWidget::item:selected {{
+            background-color: {COLOR_ACCENT_RED};
+            color: {COLOR_PRIMARY_TEXT};
+        }}
+        QTreeWidget::item:hover:!selected {{
+            background-color: {COLOR_SURFACE_RAISED};
+        }}
+        QHeaderView::section {{
+            background-color: {COLOR_SURFACE_RAISED};
+            color: {COLOR_SECONDARY_TEXT};
+            border: none;
+            border-bottom: 1px solid {COLOR_BORDER};
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }}
     """)
